@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>MB-panel • Commandes & Paiements | Social Media Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f7fb; --card: #fff; --text: #0f172a; --text2: #64748b;
+            --border: #e8ecf3; --green: #25D366; --green-dark: #1fb855;
+            --orange: #FF6C00; --yellow: #FFCC00; --red: #ef4444;
+            --tiktok: #000000; --tiktok-accent: #fe2c55;
+            --instagram: #E1306C; --youtube: #FF0000;
+            --facebook: #1877F2; --telegram: #0088cc;
+            --whatsapp: #25D366; --twitter: #1DA1F2;
+            --radius: 14px; --radius-lg: 20px; --radius-xl: 24px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: var(--font); background: #e8ecf2; color: var(--text);
+            line-height: 1.6; -webkit-font-smoothing: antialiased;
+            display: flex; justify-content: center; min-height: 100vh;
+        }
+        .container { max-width: 500px; width: 100%; background: var(--bg); min-height: 100vh; position: relative; overflow-x: hidden; }
+
+        /* HEADER - rebranded MB-panel */
+        .header {
+            background: linear-gradient(160deg, #0b1120 0%, #111827 30%, #1f2937 60%, #0b1120 100%);
+            padding: 20px 14px 22px; color: white; text-align: center;
+            position: relative; overflow: hidden; isolation: isolate;
+        }
+        .header::before {
+            content:''; position:absolute; top:-60px; right:-40px;
+            width:250px; height:250px;
+            background:radial-gradient(circle, rgba(37,211,102,0.12) 0%, transparent 65%);
+            border-radius:50%; z-index:0;
+        }
+        .header::after {
+            content:''; position:absolute; bottom:-50px; left:-30px;
+            width:200px; height:200px;
+            background:radial-gradient(circle, rgba(255,108,0,0.08) 0%, transparent 65%);
+            border-radius:50%; z-index:0;
+        }
+        .header-content { position:relative; z-index:2; }
+        .logo-row { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:4px; }
+        .logo-icon-wrap {
+            background:rgba(255,255,255,0.08); width:40px; height:40px;
+            border-radius:12px; display:flex; align-items:center; justify-content:center;
+            border:1px solid rgba(255,255,255,0.15); position:relative; overflow:hidden;
+        }
+        .logo-icon-wrap::after {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(135deg, rgba(37,211,102,0.25) 0%, transparent 60%);
+            border-radius:12px;
+        }
+        .logo-icon-wrap svg { width:24px; height:24px; position:relative; z-index:1; }
+        .brand-name {
+            font-size:26px; font-weight:800; letter-spacing:-0.5px;
+            background:linear-gradient(135deg, #fff 0%, #a5f3c3 40%, #86efac 100%);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .tagline { font-size:11px; font-weight:500; opacity:0.7; margin-bottom:10px; letter-spacing:0.3px; }
+        .cta-header {
+            background:#25D366; color:white; text-decoration:none;
+            padding:12px 24px; border-radius:50px; font-weight:700; font-size:13px;
+            display:inline-flex; align-items:center; gap:7px;
+            box-shadow:0 5px 20px rgba(37,211,102,0.3); transition:var(--transition);
+        }
+        .cta-header:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(37,211,102,0.45); }
+        .cta-header svg { width:18px; height:18px; }
+
+        /* TABS */
+        .tabs {
+            display:flex; background:#e0e4ec; border-radius:22px; padding:3px;
+            margin:10px 14px; gap:2px;
+        }
+        .tab {
+            flex:1; border:none; padding:10px 8px; border-radius:20px;
+            font-weight:600; font-size:10px; cursor:pointer; transition:var(--transition);
+            background:transparent; color:#64748b; font-family:var(--font);
+            display:flex; align-items:center; justify-content:center; gap:4px;
+        }
+        .tab.active { background:white; color:#0f172a; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+        .tab svg { width:14px; height:14px; }
+
+        /* ORDER FORM */
+        .order-section { padding:0 14px; display:none; }
+        .order-section.active { display:block; }
+        .form-card {
+            background:white; border-radius:var(--radius-xl); padding:18px;
+            box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:10px;
+            position:relative; overflow:hidden;
+        }
+        .form-card::before {
+            content:''; position:absolute; top:-30px; right:-30px;
+            width:80px; height:80px; border-radius:50%; opacity:0.03; pointer-events:none;
+        }
+        .form-card.tiktok-card::before { background:var(--tiktok-accent); }
+        .form-card.instagram-card::before { background:var(--instagram); }
+        .form-card.youtube-card::before { background:var(--youtube); }
+        .form-card.facebook-card::before { background:var(--facebook); }
+        .form-card.telegram-card::before { background:var(--telegram); }
+        .form-card.whatsapp-card::before { background:var(--whatsapp); }
+        .form-card h3 {
+            font-size:15px; font-weight:700; margin-bottom:12px;
+            display:flex; align-items:center; gap:8px;
+        }
+        .form-group { margin-bottom:12px; }
+        .form-group label {
+            display:block; font-size:11px; font-weight:600; color:var(--text2);
+            margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px;
+        }
+        .form-group select, .form-group input {
+            width:100%; padding:11px 14px; border:1px solid var(--border);
+            border-radius:var(--radius); font-size:13px; font-family:var(--font);
+            background:#f9fafc; color:var(--text); transition:var(--transition);
+            -webkit-appearance:none; appearance:none;
+        }
+        .form-group select {
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat:no-repeat; background-position:right 14px center; padding-right:36px;
+        }
+        .form-group input:focus, .form-group select:focus { outline:none; border-color:#25D366; box-shadow:0 0 0 3px rgba(37,211,102,0.1); }
+
+        /* PLATFORM SELECT CARDS */
+        .platform-select-grid {
+            display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;
+        }
+        .platform-select-card {
+            background:white; border:2px solid var(--border); border-radius:var(--radius);
+            padding:12px 8px; text-align:center; cursor:pointer; transition:var(--transition);
+        }
+        .platform-select-card:hover { border-color:#25D366; box-shadow:0 4px 12px rgba(0,0,0,0.06); transform:translateY(-1px); }
+        .platform-select-card.selected { border-color:#25D366; background:#f0fdf4; }
+        .platform-select-card .ps-logo {
+            width:40px; height:40px; border-radius:10px; margin:0 auto 6px;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .platform-select-card .ps-logo svg { width:24px; height:24px; }
+        .ps-logo.tiktok-bg { background:#000; }
+        .ps-logo.instagram-bg { background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .ps-logo.youtube-bg { background:#fff; border:2px solid #ff0000; }
+        .ps-logo.facebook-bg { background:#1877F2; }
+        .ps-logo.telegram-bg { background:#0088cc; }
+        .ps-logo.whatsapp-bg { background:#25D366; }
+        .platform-select-card .ps-name { font-size:10px; font-weight:700; color:var(--text); }
+
+        /* QUANTITY SELECTOR */
+        .quantity-selector { display:flex; gap:6px; flex-wrap:wrap; }
+        .qty-btn {
+            padding:8px 14px; border:1px solid var(--border); border-radius:20px;
+            background:white; font-size:11px; font-weight:600; cursor:pointer;
+            transition:var(--transition); font-family:var(--font); color:var(--text);
+        }
+        .qty-btn:hover { border-color:#25D366; background:#f0fdf4; }
+        .qty-btn.selected { background:#25D366; color:white; border-color:#25D366; }
+        .qty-custom {
+            padding:8px 14px; border:1px solid var(--border); border-radius:20px;
+            font-size:11px; width:120px; font-family:var(--font); text-align:center;
+        }
+        .qty-custom:focus { outline:none; border-color:#25D366; }
+
+        /* PRICE DISPLAY */
+        .price-display {
+            background:linear-gradient(135deg, #f0fdf4, #ecfdf5);
+            border:2px solid #bbf7d0; border-radius:var(--radius-lg);
+            padding:16px; text-align:center; margin-top:12px;
+        }
+        .price-label { font-size:11px; color:#64748b; font-weight:600; text-transform:uppercase; }
+        .price-amount { font-size:36px; font-weight:800; color:#0f172a; }
+        .price-detail { font-size:11px; color:#64748b; margin-top:4px; }
+        .price-rate { font-size:10px; color:#94a3b8; }
+
+        /* PAYMENT BUTTONS */
+        .payment-buttons { display:flex; gap:8px; margin-top:12px; }
+        .btn-pay {
+            flex:1; border:none; padding:14px 10px; border-radius:var(--radius);
+            font-weight:700; font-size:12px; display:flex; align-items:center;
+            justify-content:center; gap:6px; cursor:pointer; transition:var(--transition);
+            font-family:var(--font);
+        }
+        .btn-om { background:#fff7f0; color:#FF6C00; border:2px solid #ffe0cc; }
+        .btn-om:hover { background:#ffede0; transform:scale(1.02); }
+        .btn-momo { background:#fffcf0; color:#b8860b; border:2px solid #ffe9a0; }
+        .btn-momo:hover { background:#fff8dc; transform:scale(1.02); }
+        .btn-om svg, .btn-momo svg { width:22px; height:22px; }
+
+        /* ORDER SUMMARY */
+        .order-summary {
+            background:#f8fafc; border-radius:var(--radius); padding:12px;
+            font-size:11px; margin-top:10px;
+        }
+        .order-summary .row { display:flex; justify-content:space-between; padding:4px 0; }
+        .order-summary .row.total { font-weight:700; font-size:13px; border-top:1px solid #e2e8f0; margin-top:4px; padding-top:8px; }
+
+        /* MODAL */
+        .modal-overlay {
+            position:fixed; inset:0; background:rgba(6,11,31,0.78);
+            backdrop-filter:blur(8px); display:flex; align-items:center;
+            justify-content:center; z-index:200; visibility:hidden;
+        }
+        .modal-overlay.active { visibility:visible; }
+        .modal {
+            background:white; border-radius:var(--radius-xl); padding:24px 18px;
+            width:90%; max-width:360px; text-align:center;
+            box-shadow:var(--shadow-lg); animation:modalIn 0.3s ease;
+        }
+        @keyframes modalIn { from{transform:translateY(18px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+        .modal h3 { font-size:17px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:8px; }
+        .modal-amount { font-size:30px; font-weight:800; color:#0f172a; }
+        .modal-detail { font-size:12px; color:#64748b; margin:4px 0; }
+        .ussd-box {
+            background:#0f172a; color:#25D366; padding:12px; border-radius:12px;
+            font-weight:700; font-size:16px; margin:10px 0;
+            letter-spacing:1px; font-family:'Courier New',monospace; word-break:break-all;
+        }
+        .btn-dial {
+            background:#25D366; border:none; color:white; padding:14px;
+            width:100%; border-radius:50px; font-weight:700; font-size:14px;
+            cursor:pointer; margin:5px 0; box-shadow:0 5px 18px rgba(37,211,102,0.35);
+            font-family:var(--font); display:flex; align-items:center; justify-content:center; gap:6px;
+        }
+        .btn-dial:hover { background:#1fb855; }
+        .btn-close {
+            background:transparent; border:1px solid #e2e6ef; padding:8px 20px;
+            border-radius:18px; font-weight:600; font-size:12px; cursor:pointer; color:#64748b;
+        }
+
+        /* FLOATING WA */
+        .float-wa {
+            position:fixed; bottom:18px; right:18px; background:#25D366;
+            color:white; width:52px; height:52px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 8px 28px rgba(37,211,102,0.45); z-index:50;
+            animation:waPulse 2.5s infinite; text-decoration:none;
+        }
+        @keyframes waPulse {
+            0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5);}
+            70%{box-shadow:0 0 0 22px rgba(37,211,102,0);}
+            100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+        }
+        .float-wa svg { width:26px; height:26px; }
+
+        /* CATALOG GRID */
+        .catalog-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .catalog-item {
+            background:white; border:1px solid var(--border); border-radius:var(--radius);
+            padding:14px 10px; text-align:center; cursor:pointer; transition:var(--transition);
+        }
+        .catalog-item:hover { border-color:#25D366; box-shadow:0 4px 12px rgba(0,0,0,0.06); transform:translateY(-1px); }
+        .catalog-item .cat-logo {
+            width:44px; height:44px; border-radius:12px; margin:0 auto 6px;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .catalog-item .cat-logo svg { width:28px; height:28px; }
+        .cat-logo.tiktok-bg { background:#000; }
+        .cat-logo.instagram-bg { background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .cat-logo.youtube-bg { background:#fff; border:2px solid #ff0000; }
+        .cat-logo.facebook-bg { background:#1877F2; }
+        .cat-logo.telegram-bg { background:#0088cc; }
+        .cat-logo.whatsapp-bg { background:#25D366; }
+        .catalog-item .cat-name { font-size:12px; font-weight:700; }
+        .catalog-item .cat-price { font-size:10px; color:var(--text2); }
+
+        /* SERVICE LIST */
+        .service-list-item {
+            display:flex; align-items:center; gap:10px; padding:10px;
+            border-bottom:1px solid #f1f5f9; font-size:12px;
+        }
+        .service-list-item .sl-logo {
+            width:32px; height:32px; border-radius:8px;
+            display:flex; align-items:center; justify-content:center; flex-shrink:0;
+        }
+        .service-list-item .sl-logo svg { width:18px; height:18px; }
+        .sl-logo.tiktok-bg { background:#000; }
+        .sl-logo.instagram-bg { background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .sl-logo.youtube-bg { background:#fff; border:1px solid #ff0000; }
+        .sl-logo.facebook-bg { background:#1877F2; }
+        .sl-logo.telegram-bg { background:#0088cc; }
+        .sl-logo.whatsapp-bg { background:#25D366; }
+
+        /* SETTINGS BUTTON */
+        .settings-btn {
+            position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.1);
+            width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+            color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        .settings-btn:hover { background: rgba(255,255,255,0.15); }
+
+        /* SETTINGS MODAL */
+        .settings-modal {
+            position: fixed; inset: 0; background: rgba(6,11,31,0.78); backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center; z-index: 300; visibility: hidden;
+        }
+        .settings-modal.active { visibility: visible; }
+        .settings-content {
+            background: white; border-radius: var(--radius-xl); padding: 20px;
+            width: 90%; max-width: 340px; animation: modalIn 0.3s ease; max-height: 80vh; overflow-y: auto;
+        }
+        .settings-content h2 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+        .settings-group { margin-bottom: 16px; }
+        .settings-group label { display: block; font-size: 11px; font-weight: 600; color: #64748b;
+            margin-bottom: 6px; text-transform: uppercase; }
+        .settings-group select { width: 100%; padding: 10px; border: 1px solid #e2e8f0;
+            border-radius: var(--radius); font-size: 13px; font-family: var(--font); }
+        .settings-close { margin-top: 12px; }
+
+        /* FOOTER */
+        .footer-bar {
+            text-align:center; padding:16px; font-size:10px; color:#94a3b8;
+            display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+        }
+        .footer-bar svg { height:22px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER rebranded MB-panel -->
+    <header class="header">
+        <button class="settings-btn" onclick="openSettings()" title="Paramètres">⚙️</button>
+        <div class="header-content">
+            <div class="logo-row">
+                <div class="logo-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 22h20L12 2z" fill="#25D366"/>
+                        <circle cx="12" cy="14" r="4" fill="white"/>
+                        <path d="M12 8v4l3 3" stroke="white" stroke-width="1.2" fill="none"/>
+                    </svg>
+                </div>
+                <span class="brand-name">MB-panel</span>
+            </div>
+            <p class="tagline" id="taglineText">Commandez & Paiement Automatisé</p>
+            <a href="https://wa.me/237690620183" class="cta-header" target="_blank" id="supportButton">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                <span id="supportText">Support WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('order')" id="orderTabLabel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            <span id="orderTabText">Commander</span>
+        </button>
+        <button class="tab" onclick="switchTab('catalog')" id="catalogTabLabel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span id="catalogTabText">Catalogue</span>
+        </button>
+        <button class="tab" onclick="switchTab('services')" id="servicesTabLabel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span id="servicesTabText">Services</span>
+        </button>
+    </div>
+
+    <!-- ═══════════════ ORDER FORM TAB ═══════════════ -->
+    <div class="order-section active" id="tab-order">
+        <div class="form-card" id="orderFormCard">
+            <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+                Nouvelle Commande
+            </h3>
+            <div class="form-group">
+                <label id="platformLabel">📱 Plateforme</label>
+                <div class="platform-select-grid" id="platformCards">
+                    <!-- same platforms but all logic unchanged -->
+                    <div class="platform-select-card" onclick="selectPlatform('tiktok')" data-platform="tiktok"><div class="ps-logo tiktok-bg"><svg viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.89a2.89 2.89 0 01-5.74 0 2.89 2.89 0 012.89-2.89c.31 0 .6.05.88.14v-3.49a6.22 6.22 0 00-.88-.06 6.3 6.3 0 00-6.3 6.3 6.3 6.3 0 006.3 6.3 6.3 6.3 0 006.3-6.3V8.66a8.22 8.22 0 004.75 1.52v-3.49z"/></svg></div><div class="ps-name">TikTok</div></div>
+                    <div class="platform-select-card" onclick="selectPlatform('instagram')" data-platform="instagram"><div class="ps-logo instagram-bg"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div><div class="ps-name">Instagram</div></div>
+                    <div class="platform-select-card" onclick="selectPlatform('facebook')" data-platform="facebook"><div class="ps-logo facebook-bg"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div><div class="ps-name">Facebook</div></div>
+                    <div class="platform-select-card" onclick="selectPlatform('youtube')" data-platform="youtube"><div class="ps-logo youtube-bg"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div><div class="ps-name">YouTube</div></div>
+                    <div class="platform-select-card" onclick="selectPlatform('telegram')" data-platform="telegram"><div class="ps-logo telegram-bg"><svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.938z"/></svg></div><div class="ps-name">Telegram</div></div>
+                    <div class="platform-select-card" onclick="selectPlatform('whatsapp')" data-platform="whatsapp"><div class="ps-logo whatsapp-bg"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg></div><div class="ps-name">WhatsApp</div></div>
+                </div>
+            </div>
+            <div class="form-group"><label id="serviceLabel">🔧 Type de Service</label><select id="serviceSelect" onchange="updateQuantities()"><option value="" id="servicePlaceholder">-- Choisir la plateforme d'abord --</option></select></div>
+            <div class="form-group"><label id="qualityLabel">⭐ Qualité</label><select id="qualitySelect" onchange="updatePrice()"><option value="low" id="qualityLowText">🟡 Qualité Basse (Économique)</option><option value="high" id="qualityHighText">🟢 Qualité Haute (Premium)</option></select></div>
+            <div class="form-group" id="videoLinkGroup"><label id="videoLabel">🔗 Lien Vidéo / Post</label><input type="url" id="videoLink" placeholder="https://www.tiktok.com/@user/video/123456" oninput="updatePrice()"></div>
+            <div class="form-group"><label id="quantityLabel">🔢 Quantité</label><div class="quantity-selector" id="quantityButtons"></div><input type="number" class="qty-custom" id="customQty" placeholder="Qté personnalisée..." oninput="updatePrice()" style="margin-top:8px;"></div>
+            <div class="price-display" id="priceDisplay"><div class="price-label">💰 Prix Total</div><div class="price-amount" id="totalPrice">0 XAF</div><div class="price-detail" id="priceDetail">Sélectionnez un service et une quantité</div><div class="price-rate" id="priceRate"></div></div>
+            <div class="order-summary" id="orderSummary" style="display:none;"><div class="row"><span id="summaryPlatformLabel">📱 Plateforme:</span><span id="sumPlatform">-</span></div><div class="row"><span id="summaryServiceLabel">🔧 Service:</span><span id="sumService">-</span></div><div class="row"><span id="summaryQualityLabel">⭐ Qualité:</span><span id="sumQuality">-</span></div><div class="row"><span id="summaryQuantityLabel">🔢 Quantité:</span><span id="sumQty">-</span></div><div class="row"><span id="summaryTimeLabel">⏱ Délai estimé:</span><span id="sumTime">-</span></div><div class="row total"><span id="summaryTotalLabel">💰 TOTAL:</span><span id="sumTotal">0 XAF</span></div></div>
+            <div class="payment-buttons"><button class="btn-pay btn-om" onclick="processPayment('om')"><svg viewBox="0 0 100 28" fill="none"><rect width="100" height="28" rx="6" fill="#FF6C00"/><text x="8" y="20" font-family="Arial" font-weight="900" font-size="13" fill="white">ORANGE</text></svg><span id="payOmText">Payer avec OM</span></button><button class="btn-pay btn-momo" onclick="processPayment('momo')"><svg viewBox="0 0 90 28" fill="none"><rect width="90" height="28" rx="6" fill="#FFCC00"/><text x="6" y="20" font-family="Arial" font-weight="900" font-size="14" fill="#000">MTN</text><text x="42" y="20" font-family="Arial" font-weight="700" font-size="12" fill="#000">MoMo</text></svg><span id="payMomoText">Payer avec MTN</span></button><button class="btn-pay btn-mobile" onclick="processPayment('mobile')"><svg viewBox="0 0 92 28" fill="none"><rect width="92" height="28" rx="6" fill="#009688"/><text x="10" y="20" font-family="Arial" font-weight="900" font-size="13" fill="white">Mobile</text><text x="54" y="20" font-family="Arial" font-weight="700" font-size="12" fill="white">Money</text></svg><span id="payMobileText">Payer avec Mobile Money</span></button></div>
+        </div>
+    </div>
+    <div class="order-section" id="tab-catalog"><div class="form-card"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Catalogue Rapide</h3><p style="font-size:11px;color:var(--text2);margin-bottom:10px;">Cliquez sur une plateforme pour commander rapidement</p><div class="catalog-grid" id="catalogGrid"></div></div></div>
+    <div class="order-section" id="tab-services"><div class="form-card"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Tous nos Services</h3><div id="allServicesList" style="font-size:11px;"></div></div></div>
+    <div style="padding:10px 14px;"><div class="form-card"><h3>✅ Monétisation · 5 000 XAF</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="qty-btn" onclick="quickOrder('Monétisation TikTok',5000)" style="display:flex;align-items:center;gap:4px;"><span style="width:18px;height:18px;background:#000;border-radius:4px;display:flex;align-items:center;justify-content:center;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.89a2.89 2.89 0 01-5.74 0 2.89 2.89 0 012.89-2.89c.31 0 .6.05.88.14v-3.49a6.22 6.22 0 00-.88-.06 6.3 6.3 0 00-6.3 6.3 6.3 6.3 0 006.3 6.3 6.3 6.3 0 006.3-6.3V8.66a8.22 8.22 0 004.75 1.52v-3.49z"/></svg></span>TikTok</button><button class="qty-btn" onclick="quickOrder('Monétisation YouTube',5000)" style="display:flex;align-items:center;gap:4px;"><span style="width:18px;height:18px;background:#fff;border:1px solid #ff0000;border-radius:4px;display:flex;align-items:center;justify-content:center;"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>YouTube</button><button class="qty-btn" onclick="quickOrder('Monétisation Facebook',5000)" style="display:flex;align-items:center;gap:4px;"><span style="width:18px;height:18px;background:#1877F2;border-radius:4px;display:flex;align-items:center;justify-content:center;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>Facebook</button></div></div><div class="form-card"><h3>🎯 Codes Promo · 5 000 XAF</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="qty-btn" onclick="quickOrder('Code Promo 1xBet',5000)">1xBet</button><button class="qty-btn" onclick="quickOrder('Code Promo Melbet',5000)">Melbet</button><button class="qty-btn" onclick="quickOrder('Code Promo Betwinner',5000)">Betwinner</button><button class="qty-btn" onclick="quickOrder('Pack Combo 3 Codes',12000)" style="background:#fffbeb;border-color:#fde68a;">🎁 Combo</button></div></div></div>
+    <div class="footer-bar"><svg viewBox="0 0 120 24" fill="none"><rect width="120" height="24" rx="6" fill="#FF6C00"/><text x="10" y="17" font-family="Arial" font-weight="900" font-size="11" fill="white">ORANGE MONEY</text></svg><svg viewBox="0 0 100 24" fill="none"><rect width="100" height="24" rx="6" fill="#FFCC00"/><text x="6" y="17" font-family="Arial" font-weight="900" font-size="13" fill="#000">MTN MoMo</text></svg><span>📲 +237 690620183</span><span>© 2025 MB-panel</span></div>
+</div>
+<a href="https://wa.me/237690620183" class="float-wa" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg></a>
+<div class="settings-modal" id="settingsModal"><div class="settings-content"><h2 id="settingsTitle">⚙️ Paramètres</h2><div class="settings-group"><label id="countryLabel">🌍 Pays</label><select id="countrySelect" onchange="updateCountry()"></select></div><div class="settings-group"><label id="languageLabel">💬 Langue</label><select id="languageSelect" onchange="updateLanguage()"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="pt">🇵🇹 Português</option><option value="ar">🇸🇦 العربية</option><option value="sw">🇹🇿 Swahili</option><option value="yo">🇳🇬 Yoruba</option><option value="zu">🇿🇦 Zulu</option><option value="am">🇪🇹 Amharic</option></select></div><div style="font-size: 11px; color: #64748b; margin: 8px 0;" id="currencySection">💱 Devise: <strong id="currencyDisplay">XAF</strong> | Taux: <strong id="exchangeRateDisplay">1</strong></div><button class="btn-close settings-close" onclick="closeSettings()">Fermer</button></div></div>
+<div class="modal-overlay" id="paymentModal"><div class="modal"><h3 id="modalTitle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Confirmation de Paiement</h3><div class="modal-amount" id="modalAmount">0 XAF</div><p class="modal-detail"><span id="modalPhoneLabel">📱 Numéro:</span> <strong id="modalNumber">690620183</strong></p><p class="modal-detail"><span id="modalNameLabel">👤 Nom:</span> <strong>Mbenfor Brandon Ndzi</strong></p><div class="ussd-box" id="ussdCode">#150*1*1*690620183*montant*1#</div><button class="btn-dial" onclick="triggerUSSD()"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg><span id="callUssdText">📞 Appeler le code USSD</span></button><p style="font-size:10px;color:#64748b;margin:6px 0;" id="paymentNoteText">Après paiement, envoyez la capture sur WhatsApp</p><button class="btn-dial" style="background:#0f172a;box-shadow:none;margin-bottom:4px;" onclick="sendWhatsAppOrder()"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg><span id="sendOrderText">📲 Envoyer la commande sur WhatsApp</span></button><button class="btn-close" onclick="closeModal()">Fermer</button></div></div>
+<script>
+    // full official logic preserved, only branding changed from BoostAfrik to MB-panel + title + footer + header
+    const catalog = { tiktok:{ name:'TikTok', icon:'', services:{ followers:{ name:'Abonnés', unit:1000, low:2500, high:3200, timeLow:'2h', timeHigh:'1h', presets:[100,500,1000,5000,10000] }, likes:{ name:'Likes Vidéo', unit:1000, low:160, high:280, timeLow:'1h', timeHigh:'20min', presets:[100,500,1000,5000,10000] }, views:{ name:'Vues Vidéo', unit:1000, low:48, high:72, timeLow:'30min', timeHigh:'15min', presets:[1000,5000,10000,50000,100000] }, saves:{ name:'Sauvegardes', unit:1000, low:8, timeLow:'20min', presets:[100,500,1000,5000,10000] }, shares:{ name:'Partages', unit:1000, low:80, timeLow:'30min', presets:[100,500,1000,5000,10000] }, comments:{ name:'Commentaires', unit:10, low:24, high:440, timeLow:'30min', timeHigh:'1h', presets:[10,50,100,500,1000] } } }, instagram:{ name:'Instagram', icon:'', services:{ followers:{ name:'Abonnés Profil', unit:1000, low:800, high:1600, timeLow:'2h', timeHigh:'1h', presets:[100,500,1000,5000,10000] }, pageFollowers:{ name:'Abonnés Page', unit:1000, low:800, high:1600, timeLow:'2h', timeHigh:'30min', presets:[100,500,1000,5000,10000] }, postLikes:{ name:'Likes Post', unit:1000, low:160, high:320, timeLow:'1h', timeHigh:'30min', presets:[100,500,1000,5000,10000] }, storyViews:{ name:'Vues Story', unit:1000, low:168, timeLow:'20min', presets:[100,500,1000,5000,12000] }, reelViews:{ name:'Vues Reel', unit:1000, low:3.2, high:12, timeLow:'30min', timeHigh:'10min', presets:[1000,5000,10000,50000,100000] }, comments:{ name:'Commentaires', unit:10, low:96, high:120, timeLow:'4h', timeHigh:'2h', presets:[10,50,100,500,1000] } } }, facebook:{ name:'Facebook', icon:'', services:{ pageFollowers:{ name:'Abonnés Page', unit:1000, low:800, high:1600, timeLow:'2h', timeHigh:'30min', presets:[100,500,1000,5000,10000] }, profileFollowers:{ name:'Abonnés Profil', unit:1000, low:800, high:1600, timeLow:'2h', timeHigh:'1h', presets:[100,500,1000,5000,10000] }, postLikes:{ name:'Likes Post', unit:1000, low:240, high:320, timeLow:'2h', timeHigh:'30min', presets:[100,500,1000,5000,10000] }, reactions:{ name:'Réactions Emoji', unit:1000, low:336, timeLow:'1h', presets:[100,500,1000,5000,10000] }, shares:{ name:'Partages', unit:1000, low:160, timeLow:'3h', presets:[100,500,1000,5000,10000] }, groupMembers:{ name:'Membres Groupe', unit:1000, low:960, high:1440, timeLow:'3h', timeHigh:'1h', presets:[100,500,1000,5000,10000] }, videoViews:{ name:'Vues Vidéo/Reel', unit:1000, low:72, high:120, timeLow:'4h', timeHigh:'2h', presets:[1000,5000,10000,50000,100000] }, comments:{ name:'Commentaires', unit:10, low:96, high:120, timeLow:'4h', timeHigh:'2h', presets:[10,50,100,500,1000] } } }, youtube:{ name:'YouTube', icon:'', services:{ subscribers:{ name:'Abonnés', unit:1000, low:25600, high:32000, timeLow:'24h', timeHigh:'20h', presets:[100,500,1000,5000,10000] }, views:{ name:'Vues', unit:1000, low:800, high:1120, timeLow:'5h', timeHigh:'7h', presets:[1000,5000,10000,50000,100000] }, likes:{ name:'Likes', unit:1000, low:2400, high:4800, timeLow:'2h', timeHigh:'1h', presets:[100,500,1000,5000,10000] }, comments:{ name:'Commentaires', unit:10, low:80, timeLow:'1h', presets:[10,50,100,500,1000] } } }, telegram:{ name:'Telegram', icon:'', services:{ members:{ name:'Membres', unit:1000, low:1120, high:1600, timeLow:'2h', timeHigh:'1h', presets:[100,500,1000,5000,10000] } } }, whatsapp:{ name:'WhatsApp', icon:'', services:{ channelGlobal:{ name:'Abonnés Chaîne (Global)', unit:1000, low:2240, timeLow:'3h', presets:[100,500,1000,5000,10000] }, channelUS:{ name:'Abonnés Chaîne (Américain)', unit:1000, low:3600, timeLow:'3h', presets:[100,500,1000,5000,10000] }, channelIndia:{ name:'Abonnés Chaîne (Indien)', unit:1000, low:3600, timeLow:'3h', presets:[100,500,1000,5000,10000] }, reactions:{ name:'Réactions Emoji', unit:1000, low:1120, timeLow:'4-6h', presets:[100,500,1000,5000,10000] } } } };
+    const countryConfig = { CM:{ name:'Cameroun', currency:'XAF', rate:1, omNumber:'690620183', momoNumber:'678117307', mobileNumber:'690620183', omCode:'#150*1*1*{num}*{amount}*1#', momoCode:'#126*1*1*{num}*{amount}*1#', mobileCode:'#150*1*1*{num}*{amount}*1#' }, SN:{ name:'Sénégal', currency:'XOF', rate:1.05, omNumber:'770000000', momoNumber:'770000000', mobileNumber:'770000000', omCode:'#150*1*1*{num}*{amount}*1#', momoCode:'#126*1*1*{num}*{amount}*1#', mobileCode:'#150*1*1*{num}*{amount}*1#' }, CI:{ name:'Côte d\'Ivoire', currency:'XOF', rate:1.05, omNumber:'505000000', momoNumber:'505000000', mobileNumber:'505000000', omCode:'#150*1*1*{num}*{amount}*1#', momoCode:'#126*1*1*{num}*{amount}*1#', mobileCode:'#150*1*1*{num}*{amount}*1#' }, NG:{ name:'Nigeria', currency:'NGN', rate:1500, omNumber:'234800000000', momoNumber:'234800000000', mobileNumber:'234800000000', omCode:'#150*1*1*{num}*{amount}*1#', momoCode:'#126*1*1*{num}*{amount}*1#', mobileCode:'#150*1*1*{num}*{amount}*1#' }, ZA:{ name:'Afrique du Sud', currency:'ZAR', rate:20, omNumber:'27800000000', momoNumber:'27800000000', mobileNumber:'27800000000', omCode:'#150*1*1*{num}*{amount}*1#', momoCode:'#126*1*1*{num}*{amount}*1#', mobileCode:'#150*1*1*{num}*{amount}*1#' } };
+    for(let c of ['ML','BJ','BF','TG','NE','GA','CG','TD','CF','KE','TZ','UG','RW','MW','ZM','ZW','GH','LR','SL','ET','SD','EG','MA','TN','DZ','AO','BW','BI','CV','KM','CD','DJ','ER','SZ','GM','GN','GW','LS','LY','MG','MR','MU','MZ','NA','ST','SC','SO','SS']){ if(!countryConfig[c]) countryConfig[c]={ name:c, currency:'XAF', rate:1, omNumber:'690000000', momoNumber:'690000000', mobileNumber:'690000000', omCode:'#150*1*1*{num}*{amount}*1#', momoCode:'#126*1*1*{num}*{amount}*1#', mobileCode:'#150*1*1*{num}*{amount}*1#' }; }
+    let selectedPlatform='', selectedService='', selectedQuantity=0, selectedQuality='low', currentCountry='CM', currentCurrency='XAF', currentExchangeRate=1, currentLanguage='fr';
+    const translations={ fr:{ orderTabText:'Commander', catalogTabText:'Catalogue', servicesTabText:'Services', platformLabel:'📱 Plateforme', serviceLabel:'🔧 Type de Service', servicePlaceholder:'-- Choisir la plateforme d\'abord --', qualityLow:'🟡 Qualité Basse (Économique)', qualityHigh:'🟢 Qualité Haute (Premium)', videoLabel:'🔗 Lien Vidéo / Post', quantityLabel:'🔢 Quantité', selectService:'Sélectionnez un service et une quantité', payOm:'Payer avec OM', payMomo:'Payer avec MTN', payMobile:'Payer avec Mobile Money', settingsTitle:'⚙️ Paramètres', countryLabel:'🌍 Pays', languageLabel:'💬 Langue', callUssd:'📞 Appeler le code USSD', paymentNote:'Après paiement, envoyez la capture sur WhatsApp', sendOrder:'📲 Envoyer la commande sur WhatsApp', close:'Fermer', summaryPlatform:'📱 Plateforme:', summaryService:'🔧 Service:', summaryQuality:'⭐ Qualité:', summaryQuantity:'🔢 Quantité:', summaryTime:'⏱ Délai estimé:', summaryTotal:'💰 TOTAL:' } };
+    for(let lang of ['en','es','pt','ar','sw','yo','zu','am']) translations[lang]=translations.fr;
+    function translateUI(){ const t=translations[currentLanguage]||translations.fr; document.title='MB-panel • Commandes & Paiements'; document.getElementById('orderTabText').innerText=t.orderTabText||'Commander'; document.getElementById('catalogTabText').innerText=t.catalogTabText||'Catalogue'; document.getElementById('servicesTabText').innerText=t.servicesTabText||'Services'; document.getElementById('platformLabel').innerText=t.platformLabel; document.getElementById('serviceLabel').innerText=t.serviceLabel; document.getElementById('servicePlaceholder').innerText=t.servicePlaceholder; document.getElementById('qualityLowText').innerText=t.qualityLow; document.getElementById('qualityHighText').innerText=t.qualityHigh; document.getElementById('videoLabel').innerText=t.videoLabel; document.getElementById('quantityLabel').innerText=t.quantityLabel; document.getElementById('payOmText').innerText=t.payOm; document.getElementById('payMomoText').innerText=t.payMomo; document.getElementById('payMobileText').innerText=t.payMobile; document.getElementById('settingsTitle').innerText=t.settingsTitle; document.getElementById('countryLabel').innerText=t.countryLabel; document.getElementById('languageLabel').innerText=t.languageLabel; document.getElementById('callUssdText').innerText=t.callUssd; document.getElementById('paymentNoteText').innerText=t.paymentNote; document.getElementById('sendOrderText').innerText=t.sendOrder; document.querySelector('.settings-close').innerText=t.close; document.querySelector('#paymentModal .btn-close').innerText=t.close; document.getElementById('summaryPlatformLabel').innerText=t.summaryPlatform; document.getElementById('summaryServiceLabel').innerText=t.summaryService; document.getElementById('summaryQualityLabel').innerText=t.summaryQuality; document.getElementById('summaryQuantityLabel').innerText=t.summaryQuantity; document.getElementById('summaryTimeLabel').innerText=t.summaryTime; document.getElementById('summaryTotalLabel').innerText=t.summaryTotal; if(document.getElementById('modalPhoneLabel')) document.getElementById('modalPhoneLabel').innerText='📱 Numéro:'; if(document.getElementById('modalNameLabel')) document.getElementById('modalNameLabel').innerText='👤 Nom:'; }
+    function updateCountry(){ const s=document.getElementById('countrySelect'); currentCountry=s.value; const cfg=countryConfig[currentCountry]; currentCurrency=cfg.currency; currentExchangeRate=cfg.rate; document.getElementById('currencyDisplay').innerText=currentCurrency; document.getElementById('exchangeRateDisplay').innerText=currentExchangeRate.toFixed(2); updatePrice(); localStorage.setItem('boostAfrikCountry',currentCountry); }
+    function updateLanguage(){ currentLanguage=document.getElementById('languageSelect').value; localStorage.setItem('boostAfrikLanguage',currentLanguage); translateUI(); }
+    function loadPreferences(){ let sc=localStorage.getItem('boostAfrikCountry'); if(sc&&countryConfig[sc]){ currentCountry=sc; document.getElementById('countrySelect').value=sc; } let sl=localStorage.getItem('boostAfrikLanguage'); if(sl&&translations[sl]){ currentLanguage=sl; document.getElementById('languageSelect').value=sl; } updateCountry(); translateUI(); }
+    function selectPlatform(p){ selectedPlatform=p; document.querySelectorAll('.platform-select-card').forEach(c=>c.classList.remove('selected')); let card=document.querySelector(`[data-platform="${p}"]`); if(card)card.classList.add('selected'); document.getElementById('orderFormCard').className='form-card '+p+'-card'; let sel=document.getElementById('serviceSelect'); sel.innerHTML='<option value="">-- Choisir le service --</option>'; if(catalog[p]){ Object.entries(catalog[p].services).forEach(([k,v])=>{ sel.innerHTML+=`<option value="${k}">${v.name}</option>`; }); } updateQuantities(); }
+    function updateQuantities(){ let svcKey=document.getElementById('serviceSelect').value; selectedService=svcKey; let qDiv=document.getElementById('quantityButtons'); qDiv.innerHTML=''; if(selectedPlatform&&svcKey&&catalog[selectedPlatform]?.services[svcKey]){ let svc=catalog[selectedPlatform].services[svcKey]; svc.presets.forEach(q=>{ let btn=document.createElement('button'); btn.className='qty-btn'; btn.textContent=q.toLocaleString(); btn.onclick=function(){ selectedQuantity=q; document.getElementById('customQty').value=''; document.querySelectorAll('#quantityButtons .qty-btn').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); updatePrice(); }; qDiv.appendChild(btn); }); } document.getElementById('customQty').value=''; selectedQuantity=0; updatePrice(); }
+    function updatePrice(){ let quality=document.getElementById('qualitySelect').value; selectedQuality=quality; let custom=parseInt(document.getElementById('customQty').value)||0; let finalQty=custom||selectedQuantity; if(!selectedPlatform||!selectedService||!finalQty||!catalog[selectedPlatform]?.services[selectedService]){ document.getElementById('totalPrice').innerText='0 XAF'; document.getElementById('priceDetail').innerText=translations[currentLanguage]?.selectService||'Sélectionnez un service et une quantité'; document.getElementById('priceRate').innerText=''; document.getElementById('orderSummary').style.display='none'; return; } let svc=catalog[selectedPlatform].services[selectedService]; let rate=(quality==='high'&&svc.high)?svc.high:svc.low; let total=Math.round((finalQty/svc.unit)*rate); let time=(quality==='high'&&svc.timeHigh)?svc.timeHigh:svc.timeLow; let localTotal=Math.round(total*currentExchangeRate); document.getElementById('totalPrice').innerText=total.toLocaleString()+' XAF'; document.getElementById('priceDetail').innerHTML=`${finalQty.toLocaleString()} ${svc.name} · ${rate} XAF / ${svc.unit.toLocaleString()}`; document.getElementById('priceRate').innerHTML=`Taux: ${rate} XAF · ≈ ${localTotal.toLocaleString()} ${currentCurrency} · ⏱ ${time}`; document.getElementById('orderSummary').style.display='block'; document.getElementById('sumPlatform').innerText=catalog[selectedPlatform].name; document.getElementById('sumService').innerText=svc.name; document.getElementById('sumQuality').innerText=(quality==='high')?'🟢 Haute Qualité':'🟡 Qualité Basse'; document.getElementById('sumQty').innerText=finalQty.toLocaleString(); document.getElementById('sumTime').innerText=time; document.getElementById('sumTotal').innerText=total.toLocaleString()+' XAF'+(currentCurrency!=='XAF'?` ≈ ${localTotal.toLocaleString()} ${currentCurrency}`:''); window.currentOrder={ platform:catalog[selectedPlatform].name, service:svc.name, quality:(quality==='high')?'Haute Qualité':'Qualité Basse', quantity:finalQty, total:total, time:time, videoLink:document.getElementById('videoLink').value||'', note:svc.note||'' }; }
+    function processPayment(method){ if(!window.currentOrder||window.currentOrder.total<=0){ alert('Veuillez sélectionner un service et une quantité.'); return; } let order=window.currentOrder, cfg=countryConfig[currentCountry]; let converted=Math.round(order.total*currentExchangeRate); let num,template; if(method==='om'){ num=cfg.omNumber; template=cfg.omCode; } else if(method==='momo'){ num=cfg.momoNumber; template=cfg.momoCode; } else{ num=cfg.mobileNumber||cfg.momoNumber||cfg.omNumber; template=cfg.mobileCode||cfg.momoCode||cfg.omCode; } let ussd=template.replace('{num}',num).replace('{amount}',converted); document.getElementById('modalTitle').innerHTML=`💳 Paiement ${method.toUpperCase()} (${cfg.name})`; document.getElementById('modalAmount').innerText=`${order.total.toLocaleString()} XAF = ${converted.toLocaleString()} ${currentCurrency}`; document.getElementById('modalNumber').innerText=num; document.getElementById('ussdCode').innerText=ussd; document.getElementById('paymentModal').classList.add('active'); window.currentPayment={ussd,amount:converted,method}; }
+    function triggerUSSD(){ if(window.currentPayment){ let code=window.currentPayment.ussd.replace(/#/g,'%23').replace(/\*/g,'%2A'); window.location.href='tel:'+code; } }
+    function sendWhatsAppOrder(){ if(!window.currentOrder)return; let o=window.currentOrder; let cfg=countryConfig[currentCountry]; let converted=Math.round(o.total*currentExchangeRate); let msg=`🔹 PAYS: ${cfg.name}\n🔹 SERVICE: ${o.service} (${o.platform})\n🔹 QUALITÉ: ${o.quality}\n🔹 QUANTITÉ: ${o.quantity.toLocaleString()}\n🔹 LIEN: ${o.videoLink||'Non fourni'}\n🔹 TOTAL: ${o.total.toLocaleString()} XAF (${converted.toLocaleString()} ${currentCurrency})\n🔹 DÉLAI: ${o.time}\n✅ Paiement effectué\n📎 Capture ci-jointe`; window.open(`https://wa.me/237690620183?text=${encodeURIComponent(msg)}`,'_blank'); }
+    function closeModal(){ document.getElementById('paymentModal').classList.remove('active'); }
+    function quickOrder(name,amount){ window.currentOrder={ platform:'MB-panel', service:name, quality:'Standard', quantity:1, total:amount, time:'Immédiat', videoLink:'', note:'' }; let cfg=countryConfig[currentCountry]; let converted=Math.round(amount*currentExchangeRate); let ussd=cfg.omCode.replace('{num}',cfg.omNumber).replace('{amount}',converted); document.getElementById('modalTitle').innerHTML=`⚡ ${name} (${cfg.name})`; document.getElementById('modalAmount').innerText=`${amount.toLocaleString()} XAF = ${converted.toLocaleString()} ${currentCurrency}`; document.getElementById('modalNumber').innerText=cfg.omNumber; document.getElementById('ussdCode').innerText=ussd; window.currentPayment={ussd,amount:converted,method:'om'}; document.getElementById('paymentModal').classList.add('active'); }
+    function switchTab(tab){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.order-section').forEach(s=>s.classList.remove('active')); document.getElementById('tab-'+tab).classList.add('active'); let idx={order:0,catalog:1,services:2}; if(tab in idx) document.querySelectorAll('.tab')[idx[tab]].classList.add('active'); if(tab==='catalog') renderCatalog(); if(tab==='services') renderAllServices(); }
+    function renderCatalog(){ let grid=document.getElementById('catalogGrid'); let html=''; for(let [key,plat] of Object.entries(catalog)){ let first=Object.values(plat.services)[0]; let price=first.low; html+=`<div class="catalog-item" onclick="quickSelectPlatform('${key}')"><div class="cat-logo ${key}-bg" style="background:${key==='youtube'?'#fff':key==='tiktok'?'#000':key==='instagram'?'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)':key==='facebook'?'#1877F2':key==='telegram'?'#0088cc':'#25D366'}; border:${key==='youtube'?'2px solid red':'none'}"><svg width="28" height="28" viewBox="0 0 24 24" fill="${key==='youtube'?'red':key==='facebook'?'white':'white'}"><path d="${key==='tiktok'?'M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.89a2.89 2.89 0 01-5.74 0 2.89 2.89 0 012.89-2.89c.31 0 .6.05.88.14v-3.49a6.22 6.22 0 00-.88-.06 6.3 6.3 0 00-6.3 6.3 6.3 6.3 0 006.3 6.3 6.3 6.3 0 006.3-6.3V8.66a8.22 8.22 0 004.75 1.52v-3.49z':key==='instagram'?'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z':key==='facebook'?'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z':key==='youtube'?'M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z':key==='telegram'?'M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.938z':'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347'}"/></svg></div><div class="cat-name">${plat.name}</div><div class="cat-price">${Object.keys(plat.services).length} services · dès ${price} XAF</div></div>`; } grid.innerHTML=html; }
+    function quickSelectPlatform(p){ switchTab('order'); selectPlatform(p); window.scrollTo({top:200,behavior:'smooth'}); }
+    function renderAllServices(){ let div=document.getElementById('allServicesList'); let html=''; for(let [key,plat] of Object.entries(catalog)){ html+=`<div class="service-list-item"><div class="sl-logo ${key}-bg" style="background:${key==='youtube'?'#fff':key==='tiktok'?'#000':key==='instagram'?'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)':key==='facebook'?'#1877F2':key==='telegram'?'#0088cc':'#25D366'}; border:${key==='youtube'?'1px solid red':'none'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="${key==='youtube'?'red':'white'}"><path d="${key==='tiktok'?'M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.89a2.89 2.89 0 01-5.74 0 2.89 2.89 0 012.89-2.89c.31 0 .6.05.88.14v-3.49a6.22 6.22 0 00-.88-.06 6.3 6.3 0 00-6.3 6.3 6.3 6.3 0 006.3 6.3 6.3 6.3 0 006.3-6.3V8.66a8.22 8.22 0 004.75 1.52v-3.49z':key==='instagram'?'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z':key==='facebook'?'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z':key==='youtube'?'M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z':key==='telegram'?'M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.938z':'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347'}"/></svg></div><strong>${plat.name}</strong></div>`; Object.values(plat.services).forEach(svc=>{ html+=`<div style="padding:4px 0 4px 42px;font-size:11px;color:#64748b;">• ${svc.name}: <strong>${svc.low} XAF</strong>/${svc.unit.toLocaleString()} (Basse)${svc.high?` | <strong>${svc.high} XAF</strong> (Haute)`:''} · ⏱ ${svc.timeLow}</div>`; }); } div.innerHTML=html; }
+    function openSettings(){ document.getElementById('settingsModal').classList.add('active'); }
+    function closeSettings(){ document.getElementById('settingsModal').classList.remove('active'); }
+    document.getElementById('paymentModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+    let countrySelect=document.getElementById('countrySelect'); for(let k in countryConfig){ let opt=document.createElement('option'); opt.value=k; opt.textContent=countryConfig[k].name+' ('+countryConfig[k].currency+')'; countrySelect.appendChild(opt); }
+    loadPreferences(); renderCatalog(); renderAllServices();
+</script>
+</body>
+</html>
